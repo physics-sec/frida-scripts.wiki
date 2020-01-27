@@ -67,7 +67,7 @@ if __name__ == '__main__':
 var someClass = Java.use("some.package.class");
 
 someClass.methodName.implementation = function (param1) {
-	returned = this.methodName.apply(this, arguments);
+	var returned = this.methodName.apply(this, arguments);
 	console.log('method was called with the param: ' + param1 + ' and returned: ' + returned);
 	console.log('');
 	return returned;
@@ -119,7 +119,7 @@ Java.perform(function () {
 #### Send data
 ```javascript
 Java.perform(function () {
-	var someClass = Java.use("some.package.class");
+	var someClass = Java.use("some.package.someClass");
 	var result = someClass.someClassMethod();
 	send(result);
 });

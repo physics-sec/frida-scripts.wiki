@@ -27,13 +27,13 @@ def on_message(message, data):
 
 def main():
 	target_process = sys.argv[1]
+	device = frida.get_usb_device()
 	try:
 		started = False
-		session = frida.get_usb_device().attach(target_process)
+		session = device.attach(target_process)
 	except frida.ProcessNotFoundError:
 		print('Starting process {}...\n'.format(target_process))
 		started = True
-		device = frida.get_usb_device()
 		try:
 			pid = device.spawn([target_process])
 		except frida.NotSupportedError:

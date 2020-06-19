@@ -7,6 +7,7 @@
 #! /usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+import os
 import sys
 import time
 try:
@@ -25,8 +26,13 @@ def on_message(message, data):
 	else:
 		print(message)
 
+def kill_process(target_process):
+	cmd = "adb shell pm clear {} 1> /dev/null".format(target_process)
+	os.system(cmd)
+
 def main():
 	target_process = sys.argv[1]
+	#kill_process(target_process)
 	device = frida.get_usb_device()
 	try:
 		started = False

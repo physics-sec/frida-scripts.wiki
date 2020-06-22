@@ -80,6 +80,32 @@ someClass.methodName.implementation = function (param1) {
 }
 ```
 
+
+### Override a method of a class inside another class
+Java example:
+```java
+package some.package;
+
+class A {
+	class B {
+		public C {
+			...
+		}
+	}
+}
+```
+javascript:
+```javascript
+var b_var = Java.use("some.package.A$B");
+
+b_var.C.implementation = function () {
+	var returned = this.methodName.apply(this, arguments);
+	console.log('C was called');
+	console.log('');
+	return returned;
+}
+```
+
 ### Create an instance
 ```javascript
 var someClass = Java.use("some.package.class");

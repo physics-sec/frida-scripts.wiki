@@ -27,7 +27,7 @@ def on_message(message, data):
 		print(message)
 
 def kill_process(target_process):
-	cmd = "adb shell pm clear {} 1> /dev/null".format(target_process)
+	cmd = 'adb shell pm clear {} 1> /dev/null'.format(target_process)
 	os.system(cmd)
 
 def main():
@@ -70,7 +70,7 @@ if __name__ == '__main__':
 
 ### Override a method
 ```javascript
-var someClass = Java.use("some.package.class");
+var someClass = Java.use('some.package.class');
 
 someClass.methodName.implementation = function (param1) {
 	var returned = this.methodName.apply(this, arguments);
@@ -96,7 +96,7 @@ class A {
 ```
 javascript:
 ```javascript
-var b_var = Java.use("some.package.A$B");
+var b_var = Java.use('some.package.A$B');
 
 b_var.C.implementation = function () {
 	var returned = this.methodName.apply(this, arguments);
@@ -108,7 +108,7 @@ b_var.C.implementation = function () {
 
 ### Create an instance
 ```javascript
-var someClass = Java.use("some.package.class");
+var someClass = Java.use('some.package.class');
 
 obj = someClass.$new();
 obj.instanceMethod(null);
@@ -116,9 +116,9 @@ obj.instanceMethod(null);
 
 ### Search for an instance
 ```javascript
-Java.choose("some.package.class" , {
+Java.choose('some.package.class' , {
 	onMatch : function(instance){ //This function will be called for every instance found by frida
-		console.log("Found instance: " + instance);
+		console.log('Found instance: ' + instance);
 	},
   onComplete:function(){}
 });
@@ -126,10 +126,10 @@ Java.choose("some.package.class" , {
 
 ### Override the instantiation of an object
 ```javascript
-var URL = Java.use("java.net.URL");
+var URL = Java.use('java.net.URL');
 URL.$init.overload('java.lang.String').implementation = function (stringUrl) {
 	console.log(stringUrl);
-	console.log("");
+	console.log('');
 	return this.$init(stringUrl);
 };
 ```
@@ -151,7 +151,7 @@ Java.perform(function () {
 #### Send data
 ```javascript
 Java.perform(function () {
-	var someClass = Java.use("some.package.someClass");
+	var someClass = Java.use('some.package.someClass');
 	var result = someClass.someClassMethod();
 	send(result);
 });
@@ -190,4 +190,4 @@ script.post({'type': 'input', 'payload': someData}) # <-- send the data
 ```javascript
 someUnknownObject = class.method(param1,param2);
 console.log(JSON.stringify(someUnknownObject));
-```
+`````

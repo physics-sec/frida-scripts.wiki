@@ -42,8 +42,8 @@ def main():
 		started = True
 		try:
 			pid = device.spawn([target_process])
-		except frida.NotSupportedError:
-			sys.exit('An error ocurred while attaching with the procces\n')
+		except frida.NotSupportedError as e:
+			sys.exit('An error ocurred while attaching with the procces: {}\n'.format(e))
 		session = device.attach(pid)
 
 	script = session.create_script("""

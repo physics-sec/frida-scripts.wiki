@@ -59,7 +59,7 @@ Java.perform(function () {
 	if started:
 		device.resume(pid)
 	input()
-	session.detach()	
+	session.detach()
 
 if __name__ == '__main__':
 	if len(sys.argv) != 2:

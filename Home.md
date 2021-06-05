@@ -120,7 +120,7 @@ Java.choose('some.package.class' , {
 	onMatch : function(instance){ //This function will be called for every instance found by frida
 		console.log('Found instance: ' + instance);
 	},
-  onComplete:function(){}
+	onComplete:function(){}
 });
 ```
 
@@ -165,7 +165,7 @@ def on_message(message, data):
 	elif message['type'] == 'send':
 		resultFromInstrumentedClass =  message['payload'] #   <---- handle the recived data
 	else:
-print(message)
+		print(message)
 ```
 
 ### Pass data from python to javascript
